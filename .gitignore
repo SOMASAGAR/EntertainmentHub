@@ -16,3 +16,7 @@ htmlcov/
 .pytest_cache/
 .DS_Store
 Thumbs.db
+db_backup_before_deployment.sqlite3
+db_backup_before_deployment.sqlite3
+# Deployment data exports
+deployment_data.json
