@@ -67,17 +67,18 @@ EntertainmentHub is a Django-based entertainment discovery and review platform f
 ## 📁 Project Structure
 
 ```text
-blogproject1/
+EntertainmentHub/
 ├── accounts/
 ├── blogproject1/
 ├── catalog/
 ├── comments/
 ├── core/
+│   ├── static/
+│   └── templates/
 ├── media/
 │   └── posters/
 ├── recommendations/
 ├── reviews/
-├── .env
 ├── .gitignore
 ├── manage.py
 ├── requirements.txt
@@ -89,8 +90,8 @@ blogproject1/
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR-GITHUB-REPOSITORY-URL>
-cd blogproject1
+git clone https://github.com/SOMASAGAR/EntertainmentHub.git
+cd EntertainmentHub
 ```
 
 ### 2. Create a virtual environment
@@ -101,10 +102,16 @@ python -m venv venv
 
 ### 3. Activate the environment
 
-Windows:
+Windows CMD:
 
-```bash
+```cmd
 venv\Scripts\activate
+```
+
+Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
 ```
 
 ### 4. Install dependencies
@@ -116,6 +123,8 @@ python -m pip install -r requirements.txt
 ### 5. Configure environment variables
 
 Create a `.env` file in the same directory as `manage.py`.
+
+Add:
 
 ```env
 DJANGO_SECRET_KEY=your-secret-key
@@ -157,21 +166,34 @@ Django Admin:
 
 `http://127.0.0.1:8000/admin/`
 
+**Database note:** The SQLite database is excluded from this repository. Running migrations creates the database schema, but does not automatically restore the original movie, TV series, collection, or user records.
+
 ## 🗄 Database
 
-SQLite is used for local development. Django ORM manages movies, series, genres, tags, collections, comments, reviews, and personal ratings.
+SQLite is used for local development.
+
+Django ORM manages:
+- Movies
+- TV series
+- Genres
+- Tags
+- Collections
+- Comments
+- Reviews
+- Personal ratings
 
 ## 🔒 Security
 
 - Environment-based Django secret key.
 - `.env` excluded from Git.
+- Database excluded from Git.
 - Password validation.
 - Django authentication and CSRF protection.
 - Separate development and production configuration.
 
 ## 🚀 Project Status
 
-**Version 1.0 — V1 finalization and deployment preparation.**
+**Version 1.0 — Development completed; deployment preparation in progress.**
 
 ## 🔮 Future Improvements
 
