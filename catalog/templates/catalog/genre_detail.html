@@ -1,0 +1,96 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{{ genre.name }} | EntertainmentHub{% endblock %}
+
+{% block content %}
+
+<section class="trending-section">
+
+    <!-- GENRE HEADING -->
+    <div class="section-heading">
+        <div>
+            <span class="section-label">EXPLORE GENRE</span>
+            <h2>{{ genre.name }}</h2>
+
+            {% if genre.description %}
+                <p>{{ genre.description }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- MOVIES -->
+    <div class="section-heading">
+        <div>
+            <h2>Movies <span>({{ movies|length }})</span></h2>
+        </div>
+    </div>
+
+    <div class="movie-grid">
+
+        {% for movie in movies %}
+
+            <a href="{% url 'movie_detail' movie.pk %}" class="movie-card">
+
+                {% if movie.poster %}
+                    <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+                {% else %}
+                    <div class="poster-placeholder">No Poster</div>
+                {% endif %}
+
+                <div class="movie-info">
+                    <h3>{{ movie.title }}</h3>
+                    <p>{{ movie.release_year }} · {{ movie.language }}</p>
+                </div>
+
+            </a>
+
+        {% empty %}
+
+            <p>No movies available in this genre.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- TV SERIES -->
+    <div class="section-heading">
+        <div>
+            <h2>TV Series <span>({{ series|length }})</span></h2>
+        </div>
+    </div>
+
+    <div class="movie-grid">
+
+        {% for item in series %}
+
+            <a href="{% url 'series_detail' item.pk %}" class="movie-card">
+
+                {% if item.poster %}
+                    <img src="{{ item.poster.url }}" alt="{{ item.title }}">
+                {% else %}
+                    <div class="poster-placeholder">No Poster</div>
+                {% endif %}
+
+                <div class="movie-info">
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.release_year }} · {{ item.language }}</p>
+                </div>
+
+            </a>
+
+        {% empty %}
+
+            <p>No TV series available in this genre.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- BACK TO GENRES -->
+    <div class="section-heading">
+        <a href="{% url 'genre_list' %}">← Back to All Genres</a>
+    </div>
+
+</section>
+
+{% endblock %}

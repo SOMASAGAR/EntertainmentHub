@@ -1,0 +1,75 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<section class="trending-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-label">EXPLORE OUR COLLECTION</span>
+            <h2>TV <span>Series</span></h2>
+        </div>
+    </div>
+
+    <!-- GENRE AND TAG FILTERS -->
+    <form method="GET" action="{% url 'series_list' %}" class="catalog-filter-form">
+
+        <select name="genre">
+            <option value="">All Genres</option>
+
+            {% for genre in genres %}
+                <option value="{{ genre.id }}"
+                    {% if selected_genre == genre.id|stringformat:"s" %}selected{% endif %}>
+                    {{ genre.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="tag">
+            <option value="">All Tags</option>
+
+            {% for tag in tags %}
+                <option value="{{ tag.id }}"
+                    {% if selected_tag == tag.id|stringformat:"s" %}selected{% endif %}>
+                    {{ tag.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Apply Filters</button>
+
+        <a href="{% url 'series_list' %}">Clear Filters</a>
+
+    </form>
+
+    <!-- TV SERIES COLLECTION -->
+    <div class="movie-grid">
+
+        {% for item in series %}
+
+            <a href="{% url 'series_detail' item.pk %}" class="movie-card">
+
+                {% if item.poster %}
+                    <img src="{{ item.poster.url }}" alt="{{ item.title }}">
+                {% else %}
+                    <div class="poster-placeholder">No Poster</div>
+                {% endif %}
+
+                <div class="movie-info">
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.release_year }} · {{ item.language }}</p>
+                </div>
+
+            </a>
+
+        {% empty %}
+
+            <p>No TV series found for the selected filters.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

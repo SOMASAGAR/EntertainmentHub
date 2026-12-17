@@ -1,0 +1,255 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{{ collection.title }} | EntertainmentHub{% endblock %}
+
+{% block content %}
+
+<section class="collection-detail">
+
+
+    <!-- ====================================== -->
+    <!-- COLLECTION HEADER -->
+    <!-- ====================================== -->
+
+    <div class="collection-header">
+
+        {% with first_item=items|first %}
+
+            {% if collection.cover_image %}
+
+                <div class="collection-cover">
+
+                    <img src="{{ collection.cover_image.url }}"
+                         alt="{{ collection.title }}"
+                         loading="lazy">
+
+                </div>
+
+            {% elif first_item.movie.poster %}
+
+                <div class="collection-cover">
+
+                    <img src="{{ first_item.movie.poster.url }}"
+                         alt="{{ collection.title }}"
+                         loading="lazy">
+
+                </div>
+
+            {% elif first_item.series.poster %}
+
+                <div class="collection-cover">
+
+                    <img src="{{ first_item.series.poster.url }}"
+                         alt="{{ collection.title }}"
+                         loading="lazy">
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <div class="collection-info">
+
+            <span class="section-label">
+                MY PERSONAL COLLECTION
+            </span>
+
+            <h1>
+                {{ collection.title }}
+            </h1>
+
+            <p>
+                {{ collection.description|default:"Explore my personally ranked entertainment collection." }}
+            </p>
+
+            <span class="collection-type">
+
+                {% if collection.collection_type == 'movie' %}
+
+                    Movie Collection
+
+                {% else %}
+
+                    TV Series Collection
+
+                {% endif %}
+
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- ====================================== -->
+    <!-- COLLECTION RANKINGS -->
+    <!-- ====================================== -->
+
+    <div class="collection-ranking-section">
+
+        <div class="collection-ranking-heading">
+
+            <span class="section-label">
+                MY PERSONAL RANKINGS
+            </span>
+
+            <h2>
+                My <span>Top 10</span>
+            </h2>
+
+        </div>
+
+
+        <!-- RANKING LIST -->
+
+        <div class="collection-ranking-list">
+
+
+            {% for item in items %}
+
+
+                <!-- RANKING CARD -->
+
+                <div class="collection-ranking-card">
+
+
+                    <!-- RANK NUMBER -->
+
+                    <div class="collection-rank">
+
+                        #{{ item.rank }}
+
+                    </div>
+
+
+                    <!-- MOVIE -->
+
+                    {% if item.movie %}
+
+                        <a href="{% url 'movie_detail' item.movie.pk %}"
+                           class="collection-item-link">
+
+
+                            {% if item.movie.poster %}
+
+                                <img src="{{ item.movie.poster.url }}"
+                                     alt="{{ item.movie.title }}"
+                                     loading="lazy">
+
+                            {% else %}
+
+                                <div class="poster-placeholder">
+                                    No Poster
+                                </div>
+
+                            {% endif %}
+
+
+                            <div class="collection-item-info">
+
+                                <h3>
+                                    {{ item.movie.title }}
+                                </h3>
+
+                                <p>
+                                    {{ item.movie.release_year }}
+                                </p>
+
+                            </div>
+
+
+                        </a>
+
+
+                    <!-- TV SERIES -->
+
+                    {% elif item.series %}
+
+                        <a href="{% url 'series_detail' item.series.pk %}"
+                           class="collection-item-link">
+
+
+                            {% if item.series.poster %}
+
+                                <img src="{{ item.series.poster.url }}"
+                                     alt="{{ item.series.title }}"
+                                     loading="lazy">
+
+                            {% else %}
+
+                                <div class="poster-placeholder">
+                                    No Poster
+                                </div>
+
+                            {% endif %}
+
+
+                            <div class="collection-item-info">
+
+                                <h3>
+                                    {{ item.series.title }}
+                                </h3>
+
+                                <p>
+                                    {{ item.series.release_year }}
+                                </p>
+
+                            </div>
+
+
+                        </a>
+
+                    {% endif %}
+
+
+                </div>
+
+
+            {% empty %}
+
+
+                <div class="collections-empty">
+
+                    <p>
+                        No items have been added to this collection yet.
+                    </p>
+
+                </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+    </div>
+
+
+    <!-- ====================================== -->
+    <!-- BACK TO HOME -->
+    <!-- ====================================== -->
+
+    <div class="collection-navigation">
+
+        <a href="{% url 'home' %}"
+           class="collection-back-link">
+
+            ← Back to Home
+
+        </a>
+
+        <a href="{% url 'collection_list' %}"
+           class="collection-back-link">
+
+            View All Collections →
+
+        </a>
+
+    </div>
+
+
+</section>
+
+{% endblock %}

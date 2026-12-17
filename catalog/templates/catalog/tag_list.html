@@ -1,0 +1,34 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Tags | EntertainmentHub{% endblock %}
+
+{% block content %}
+
+<section class="trending-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-label">EXPLORE ENTERTAINMENTHUB</span>
+            <h2>Explore <span>Tags</span></h2>
+        </div>
+    </div>
+
+    <div class="tag-grid">
+
+        {% for tag in tags %}
+
+            <a href="{% url 'tag_detail' tag.pk %}" class="tag-card">
+                #{{ tag.name }}
+            </a>
+
+        {% empty %}
+
+            <p>No tags available yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

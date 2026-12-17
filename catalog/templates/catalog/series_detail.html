@@ -1,0 +1,106 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<section class="series-detail">
+
+    <div class="series-poster">
+
+        {% if series.poster %}
+            <img src="{{ series.poster.url }}" alt="{{ series.title }}">
+        {% endif %}
+
+    </div>
+
+    <div class="series-info">
+
+        <h1>{{ series.title }}</h1>
+
+        <p><strong>Release Year:</strong> {{ series.release_year }}</p>
+        
+        <p><strong>Seasons:</strong> {{ series.seasons }} Season{{ series.seasons|pluralize }}</p>
+        
+        <p><strong>Language:</strong> {{ series.language }}</p>
+
+        <p><strong>Director:</strong> {{ series.director }}</p>
+
+        <p><strong>Cast:</strong> {{ series.cast }}</p>
+
+        <h3>Story</h3>
+        <p>{{ series.story|linebreaks }}</p>
+
+        <h3>Genres</h3>
+        <p>
+            {% for genre in series.genres.all %}
+                {{ genre.name }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+                No genres added.
+            {% endfor %}
+        </p>
+
+        <h3>Tags</h3>
+        <p>
+            {% for tag in series.tags.all %}
+                {{ tag.name }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+                No tags added.
+            {% endfor %}
+        </p>
+
+        <hr>
+
+        <h3>My Review</h3>
+
+        {% if review %}
+            <h4>{{ review.title }}</h4>
+            <p><strong>My Rating:</strong> {{ review.rating }}/10</p>
+            <p>{{ review.content|linebreaks }}</p>
+        {% else %}
+            <p>No personal review added yet.</p>
+        {% endif %}
+
+        <a href="{% url 'series_list' %}">← Back to TV Series</a>
+
+    </div>
+
+</section>
+
+<!-- COMMENTS SECTION -->
+<section class="series-comments-section">
+
+    <h2>Comments</h2>
+
+    <div class="series-comment-list">
+        {% for comment in comments %}
+            <div class="series-comment-card">
+                <h4>{{ comment.author.username }}</h4>
+                <small>{{ comment.created_at|date:"d M Y, h:i A" }}</small>
+                <p>{{ comment.content }}</p>
+            </div>
+        {% empty %}
+            <p>No comments yet. Be the first to comment!</p>
+        {% endfor %}
+    </div>
+
+    {% if user.is_authenticated %}
+
+        <form method="POST"
+              action="{% url 'add_comment' 'series' series.pk %}"
+              class="series-comment-form">
+
+            {% csrf_token %}
+            {{ comment_form.as_p }}
+
+            <button type="submit">Post Comment</button>
+        </form>
+
+    {% else %}
+        <p>
+            <a href="{% url 'accounts:login' %}">Login</a>
+            to write a comment.
+        </p>
+    {% endif %}
+
+</section>
+
+{% endblock %}

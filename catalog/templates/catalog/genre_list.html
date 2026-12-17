@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Genres | EntertainmentHub{% endblock %}
+
+{% block content %}
+
+<section class="trending-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-label">EXPLORE ENTERTAINMENTHUB</span>
+            <h2>Explore <span>Genres</span></h2>
+        </div>
+    </div>
+
+    <div class="genre-grid">
+
+        {% for genre in genres %}
+
+            <a href="{% url 'genre_detail' genre.pk %}" class="genre-card">
+
+                <div class="genre-info">
+                    <h3>{{ genre.name }}</h3>
+                    <p>Explore {{ genre.name }} movies and TV series.</p>
+                </div>
+
+            </a>
+
+        {% empty %}
+
+            <p>No genres available yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

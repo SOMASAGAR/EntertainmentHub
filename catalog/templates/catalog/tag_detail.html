@@ -1,0 +1,74 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{{ tag.name }} | EntertainmentHub{% endblock %}
+
+{% block content %}
+
+<section class="trending-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-label">EXPLORE BY TAG</span>
+            <h2>#{{ tag.name }}</h2>
+        </div>
+    </div>
+
+    <!-- MOVIES -->
+    <div class="section-heading">
+        <h2>Movies</h2>
+    </div>
+
+    <div class="movie-grid">
+
+        {% for movie in movies %}
+
+            <a href="{% url 'movie_detail' movie.pk %}" class="movie-card">
+
+                {% if movie.poster %}
+                    <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+                {% endif %}
+
+                <h3>{{ movie.title }}</h3>
+                <p>{{ movie.release_year }}</p>
+
+            </a>
+
+        {% empty %}
+
+            <p>No movies found under this tag.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- TV SERIES -->
+    <div class="section-heading">
+        <h2>TV Series</h2>
+    </div>
+
+    <div class="movie-grid">
+
+        {% for show in series %}
+
+            <a href="{% url 'series_detail' show.pk %}" class="movie-card">
+
+                {% if show.poster %}
+                    <img src="{{ show.poster.url }}" alt="{{ show.title }}">
+                {% endif %}
+
+                <h3>{{ show.title }}</h3>
+                <p>{{ show.release_year }}</p>
+
+            </a>
+
+        {% empty %}
+
+            <p>No TV series found under this tag.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

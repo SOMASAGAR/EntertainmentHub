@@ -1,0 +1,122 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Search | EntertainmentHub{% endblock %}
+
+{% block content %}
+
+<section class="search-homepage">
+
+    <!-- BRAND NAME -->
+    <div class="search-brand">
+        ENTERTAINMENT<span>HUB</span>
+    </div>
+
+    <!-- SEARCH FORM -->
+    <form method="GET" action="{% url 'search' %}" class="search-page-form" role="search">
+
+        <input
+            type="search"
+            name="q"
+            value="{{ query }}"
+            placeholder="Search movies, TV series, actors, directors..."
+            aria-label="Search EntertainmentHub"
+        >
+
+        <button type="submit" class="primary-btn">
+            Search
+        </button>
+
+    </form>
+
+    <!-- SEARCH RESULTS: ONLY AFTER SEARCH -->
+    {% if query %}
+
+        <div class="search-results-container">
+
+            <h2 class="search-result-heading">
+                Search Results
+            </h2>
+
+            <p class="search-summary">
+                {{ total_results }} result{{ total_results|pluralize }} for
+                <strong>"{{ query }}"</strong>
+            </p>
+
+            <!-- MOVIES -->
+            {% if movies %}
+
+                <h2 class="search-result-heading">
+                    Movies <span>({{ movies|length }})</span>
+                </h2>
+
+                <div class="movie-grid">
+
+                    {% for movie in movies %}
+
+                        <a href="{% url 'movie_detail' movie.pk %}" class="movie-card">
+
+                            {% if movie.poster %}
+                                <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+                            {% else %}
+                                <div class="poster-placeholder">No Poster</div>
+                            {% endif %}
+
+                            <div class="movie-info">
+                                <h3>{{ movie.title }}</h3>
+                                <p>{{ movie.release_year }} · {{ movie.language }}</p>
+                            </div>
+
+                        </a>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+            <!-- TV SERIES -->
+            {% if series %}
+
+                <h2 class="search-result-heading">
+                    TV Series <span>({{ series|length }})</span>
+                </h2>
+
+                <div class="movie-grid">
+
+                    {% for item in series %}
+
+                        <a href="{% url 'series_detail' item.pk %}" class="movie-card">
+
+                            {% if item.poster %}
+                                <img src="{{ item.poster.url }}" alt="{{ item.title }}">
+                            {% else %}
+                                <div class="poster-placeholder">No Poster</div>
+                            {% endif %}
+
+                            <div class="movie-info">
+                                <h3>{{ item.title }}</h3>
+                                <p>{{ item.release_year }} · {{ item.language }}</p>
+                            </div>
+
+                        </a>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+            <!-- NO RESULTS -->
+            {% if not total_results %}
+                <p class="search-no-results">
+                    No results found. Try another search.
+                </p>
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

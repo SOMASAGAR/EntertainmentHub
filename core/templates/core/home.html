@@ -1,0 +1,306 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Home | EntertainmentHub{% endblock %}
+
+{% block content %}
+
+<main>
+
+    <!-- ====================================== -->
+    <!-- HERO SECTION -->
+    <!-- ====================================== -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                YOUR ENTERTAINMENT DESTINATION
+            </span>
+
+            <h1>
+                DISCOVER.<br>
+                WATCH.<br>
+                <span>REVIEW.</span>
+            </h1>
+
+            <p>
+                Explore movies, discover TV series,
+                and read honest entertainment reviews.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="/movies/" class="primary-btn">
+                    Explore Movies
+                </a>
+
+                <a href="#reviews" class="secondary-btn">
+                    Read Reviews
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ====================================== -->
+    <!-- TRENDING MOVIES SECTION -->
+    <!-- ====================================== -->
+
+    <section class="trending-section" id="movies">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-label">
+                    EXPLORE OUR COLLECTION
+                </span>
+
+                <h2>
+                    Trending <span>Movies</span>
+                </h2>
+
+            </div>
+
+            <a href="/movies/" class="view-all">
+                View All →
+            </a>
+
+        </div>
+
+
+        <div class="movie-grid">
+
+            {% for movie in trending_movies %}
+
+                <div class="movie-card">
+
+                    {% if movie.poster %}
+
+                        <img src="{{ movie.poster.url }}"
+                             alt="{{ movie.title }}">
+
+                    {% else %}
+
+                        <div class="poster-placeholder">
+                            No Poster
+                        </div>
+
+                    {% endif %}
+
+                    <div class="movie-info">
+
+                        <h3>
+                            {{ movie.title }}
+                        </h3>
+
+                        <p>
+                            {{ movie.release_year }} · {{ movie.language }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p>No movies available yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- ====================================== -->
+    <!-- PERSONAL COLLECTIONS SECTION -->
+    <!-- ====================================== -->
+
+    <div class="home-bottom-layout">
+
+        <div class="collection-column">
+
+            <section class="my-collections-section">
+
+                <!-- COLLECTION HEADING -->
+
+                <div class="collections-heading">
+
+                    <div>
+
+                        <span class="section-label">
+                            EXPLORE MY LISTS
+                        </span>
+
+                        <h2>
+                            My <span>Collections</span>
+                        </h2>
+
+                    </div>
+
+
+                    <!-- CAROUSEL CONTROLS -->
+
+                    <div class="collections-controls">
+
+                        <button type="button"
+                                class="collection-arrow"
+                                aria-label="Previous collections"
+                                onclick="document.getElementById('collectionsTrack').scrollBy({left: -320, behavior: 'smooth'})">
+
+                            &#10094;
+
+                        </button>
+
+
+                        <button type="button"
+                                class="collection-arrow"
+                                aria-label="Next collections"
+                                onclick="document.getElementById('collectionsTrack').scrollBy({left: 320, behavior: 'smooth'})">
+
+                            &#10095;
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ====================================== -->
+                <!-- DYNAMIC COLLECTION CARDS -->
+                <!-- ====================================== -->
+
+                <div class="collections-carousel"
+                     id="collectionsTrack">
+
+
+                    {% for collection in collections %}
+
+
+                        <!-- COLLECTION CARD -->
+
+                        <a href="{% url 'collection_detail' collection.pk %}"
+                           class="home-collection-card {% if collection.title == 'My Top Super List' %}super-list-card{% endif %}">
+
+
+                            <!-- COLLECTION IMAGE -->
+
+                            <div class="home-collection-cover">
+
+
+                                {% if collection.title == "My Top Super List" %}
+
+                                    <img src="{% static 'core/images/top-super-list.png' %}"
+                                         alt="{{ collection.title }}"
+                                         loading="lazy">
+
+
+                                {% elif collection.cover_image %}
+
+                                    <img src="{{ collection.cover_image.url }}"
+                                         alt="{{ collection.title }}"
+                                         loading="lazy">
+
+
+                                {% else %}
+
+                                    {% with first_item=collection.items.all|first %}
+
+
+                                        {% if first_item.movie and first_item.movie.poster %}
+
+                                            <img src="{{ first_item.movie.poster.url }}"
+                                                 alt="{{ collection.title }}"
+                                                 loading="lazy">
+
+
+                                        {% elif first_item.series and first_item.series.poster %}
+
+                                            <img src="{{ first_item.series.poster.url }}"
+                                                 alt="{{ collection.title }}"
+                                                 loading="lazy">
+
+
+                                        {% else %}
+
+                                            <div class="home-collection-placeholder">
+
+                                                {{ collection.title }}
+
+                                            </div>
+
+                                        {% endif %}
+
+
+                                    {% endwith %}
+
+                                {% endif %}
+
+
+                            </div>
+
+
+                            <!-- COLLECTION INFORMATION -->
+
+                            <div class="home-collection-info">
+
+                                <h3>
+                                    {{ collection.title }}
+                                </h3>
+
+                                <p>
+
+                                    {{ collection.description|default:"Explore my personal rankings."|truncatewords:12 }}
+
+                                </p>
+
+                            </div>
+
+
+                        </a>
+
+
+                    {% empty %}
+
+
+                        <p class="collections-empty">
+                            More personal collections coming soon.
+                        </p>
+
+
+                    {% endfor %}
+
+
+                </div>
+
+
+                <!-- ====================================== -->
+                <!-- VIEW ALL COLLECTIONS -->
+                <!-- ====================================== -->
+
+                <div class="collections-footer">
+
+                    <a href="{% url 'collection_list' %}">
+                        View All Collections →
+                    </a>
+
+                </div>
+
+
+            </section>
+
+        </div>
+
+    </div>
+
+
+</main>
+
+{% endblock %}

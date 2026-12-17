@@ -1,0 +1,58 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Reviews | EntertainmentHub{% endblock %}
+
+{% block content %}
+
+<section class="page-container">
+
+    <div class="section-heading">
+        <p class="section-eyebrow">ENTERTAINMENTHUB</p>
+        <h1>Explore <span>Reviews</span></h1>
+        <p>Discover personal movie and TV series reviews.</p>
+    </div>
+
+    <div class="reviews-grid">
+
+        {% for review in reviews %}
+
+            <article class="review-card">
+
+                <h2>{{ review.title }}</h2>
+
+                {% if review.movie %}
+                    <p class="review-category">Movie Review</p>
+                    <h3>{{ review.movie.title }}</h3>
+                {% elif review.series %}
+                    <p class="review-category">TV Series Review</p>
+                    <h3>{{ review.series.title }}</h3>
+                {% endif %}
+
+                <div class="review-rating">
+                    ⭐ {{ review.rating }}/10
+                </div>
+
+                <p class="review-content">
+                    {{ review.content|truncatewords:45 }}
+                </p>
+
+                <small>
+                    {{ review.created_at|date:"d M Y" }}
+                </small>
+
+            </article>
+
+        {% empty %}
+
+            <div class="empty-reviews">
+                <h2>No Reviews Published Yet</h2>
+                <p>Your personal movie and TV series reviews will appear here.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

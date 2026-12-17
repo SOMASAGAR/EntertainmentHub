@@ -1,0 +1,92 @@
+{% extends 'core/base.html' %}
+
+{% block title %}My Collections | EntertainmentHub{% endblock %}
+
+{% block content %}
+
+<section class="collection-directory">
+
+    <!-- PAGE HEADER -->
+    <div class="collection-directory-heading">
+        <span>MY PERSONAL COLLECTIONS</span>
+        <h1>My <strong>Collections</strong></h1>
+        <p>Explore my personally ranked movies and TV series.</p>
+    </div>
+
+
+    <!-- COLLECTION GRID -->
+    <div class="collection-directory-grid">
+
+        {% for collection in collections %}
+
+            <a href="{% url 'collection_detail' collection.pk %}"
+               class="collection-directory-card">
+
+                <!-- COVER IMAGE -->
+                <div class="collection-directory-cover">
+
+                    {% if collection.cover_image %}
+                        <img src="{{ collection.cover_image.url }}"
+                             alt="{{ collection.title }}">
+                    {% else %}
+                        <div class="collection-directory-placeholder">
+                            <span>MY COLLECTION</span>
+                        </div>
+                    {% endif %}
+
+                    {% if collection.is_featured %}
+                        <span class="collection-featured-badge">
+                            FEATURED
+                        </span>
+                    {% endif %}
+
+                </div>
+
+
+                <!-- COLLECTION INFORMATION -->
+                <div class="collection-directory-info">
+
+                    <h2>{{ collection.title }}</h2>
+
+                    <p>
+                        {{ collection.description|default:"Explore my personal rankings."|truncatewords:18 }}
+                    </p>
+
+                    <div class="collection-directory-meta">
+
+                        <span>
+                            {% if collection.collection_type == 'movie' %}
+                                MOVIE COLLECTION
+                            {% else %}
+                                TV SERIES COLLECTION
+                            {% endif %}
+                        </span>
+
+                        <span>
+                            {{ collection.items.count }} ITEMS
+                        </span>
+
+                    </div>
+
+                    <div class="collection-directory-link">
+                        Explore Collection →
+                    </div>
+
+                </div>
+
+            </a>
+
+        {% empty %}
+
+            <div class="collection-directory-empty">
+                <h2>No Collections Yet</h2>
+                <p>Your personal collections will appear here.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

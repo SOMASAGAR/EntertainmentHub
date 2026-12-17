@@ -1,0 +1,53 @@
+{% extends 'core/base.html' %}
+
+{% block title %}My Top Super List | EntertainmentHub{% endblock %}
+
+{% block content %}
+
+<section class="trending-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-label">MY PERSONAL COLLECTION</span>
+            <h2>My Top <span>Super List</span></h2>
+        </div>
+    </div>
+
+    <div class="movie-grid">
+
+        {% for movie in top_super_movies %}
+
+        <div class="movie-card">
+
+            <div class="top-rank">
+                #{{ movie.top_super_rank }}
+            </div>
+
+            <a href="{% url 'movie_detail' movie.id %}">
+
+                {% if movie.poster %}
+                    <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+                {% else %}
+                    <div class="poster-placeholder">No Poster</div>
+                {% endif %}
+
+                <div class="movie-info">
+                    <h3>{{ movie.title }}</h3>
+                    <p>{{ movie.release_year }} | {{ movie.language }}</p>
+                </div>
+
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <p>No movies added to your Top Super List yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

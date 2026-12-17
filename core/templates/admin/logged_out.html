@@ -1,0 +1,104 @@
+{% extends "admin/base_site.html" %}
+
+{% block title %}Logged Out | EntertainmentHub{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+
+<style>
+    #content {
+        padding: 0 !important;
+    }
+
+    .logout-page {
+        min-height: 70vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+        box-sizing: border-box;
+    }
+
+    .logout-card {
+        width: 100%;
+        max-width: 560px;
+        padding: 55px 40px;
+        text-align: center;
+        background: #151515;
+        border: 1px solid #393044;
+        border-radius: 20px;
+        box-shadow: 0 0 30px rgba(139, 92, 246, 0.12);
+    }
+
+    .logout-icon {
+        font-size: 55px;
+        margin-bottom: 20px;
+    }
+
+    .logout-card h1 {
+        color: #a875ff;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .logout-card p {
+        color: #bdbdbd;
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 30px;
+    }
+
+    .logout-button {
+        display: inline-block;
+        padding: 13px 30px;
+        background: linear-gradient(135deg, #8b5cf6, #a855f7);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 9px;
+        transition: 0.25s ease;
+    }
+
+    .logout-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    @media (max-width: 600px) {
+        .logout-card {
+            padding: 40px 22px;
+        }
+
+        .logout-card h1 {
+            font-size: 26px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="logout-page">
+
+    <div class="logout-card">
+
+        <div class="logout-icon">👋</div>
+
+        <h1>Successfully Logged Out</h1>
+
+        <p>
+            Thank you for spending time with EntertainmentHub.
+            Your admin session has ended successfully.
+        </p>
+
+        <a href="{% url 'admin:login' %}" class="logout-button">
+            Login Again
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

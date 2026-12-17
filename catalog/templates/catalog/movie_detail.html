@@ -1,0 +1,241 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{{ movie.title }} | EntertainmentHub{% endblock %}
+
+{% block content %}
+
+<!-- =====================================
+     MOVIE DETAIL SECTION
+===================================== -->
+
+<section class="movie-detail">
+
+    <div class="movie-poster">
+
+        {% if movie.poster %}
+            <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+        {% else %}
+            <div class="poster-placeholder">No Poster</div>
+        {% endif %}
+
+    </div>
+
+    <div class="movie-info">
+
+        <h1>{{ movie.title }}</h1>
+
+        <p><strong>Release Year:</strong> {{ movie.release_year }}</p>
+
+        <p><strong>Language:</strong> {{ movie.language }}</p>
+
+        <p><strong>Director:</strong> {{ movie.director }}</p>
+
+        <p><strong>Cast:</strong> {{ movie.cast }}</p>
+
+
+        <!-- PERSONAL RATING DISPLAY -->
+
+        <div class="personal-rating-section">
+
+            <h2>⭐ My Personal Rating</h2>
+
+            {% if personal_rating %}
+
+                <p>
+                    Your Rating:
+                    <strong>{{ personal_rating.rating }}/10</strong>
+                </p>
+
+            {% else %}
+
+                <p>Not rated yet.</p>
+
+            {% endif %}
+
+
+            <!-- PERSONAL RATING FORM -->
+
+            {% if user.is_authenticated %}
+
+                <form method="POST" class="rating-form">
+
+                    {% csrf_token %}
+
+                    <label for="rating">
+
+                        {% if personal_rating %}
+                            Update Your Rating:
+                        {% else %}
+                            Rate This Movie:
+                        {% endif %}
+
+                    </label>
+
+                    <select name="rating" id="rating" required>
+
+                        <option value="">Select Rating</option>
+
+                        {% for value in rating_choices %}
+
+                            <option value="{{ value }}"
+                                {% if personal_rating and personal_rating.rating == value %}
+                                    selected
+                                {% endif %}>
+
+                                {{ value }}/10
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    {% if rating_error %}
+
+                        <p class="rating-error">
+                            {{ rating_error }}
+                        </p>
+
+                    {% endif %}
+
+                    <button type="submit" name="submit_rating">
+
+                        {% if personal_rating %}
+                            Update Rating
+                        {% else %}
+                            Save Rating
+                        {% endif %}
+
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <p>
+                    <a href="{% url 'accounts:login' %}">Login</a>
+                    to rate this movie.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- REVIEW RATING -->
+
+        {% if review %}
+
+            <div class="review-rating-display">
+
+                <h2>Published Review</h2>
+
+                <p>
+                    <strong>Review Rating:</strong>
+                    {{ review.rating }}/10
+                </p>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- STORY -->
+
+        <h2>Story</h2>
+
+        <p>{{ movie.story|default:"Story details coming soon." }}</p>
+
+
+        <!-- GENRES -->
+
+        <h2>Genres</h2>
+
+        <p>
+
+            {% for genre in movie.genres.all %}
+
+                <span>{{ genre.name }}</span>
+
+            {% empty %}
+
+                No genres added.
+
+            {% endfor %}
+
+        </p>
+
+
+        <a href="{% url 'movie_list' %}">← Back to Movies</a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     COMMENTS SECTION
+===================================== -->
+
+<section class="comments-section">
+
+    <h2>Comments</h2>
+
+
+    <!-- COMMENT LIST -->
+
+    <div class="comment-list">
+
+        {% for comment in comments %}
+
+            <div class="comment-card">
+
+                <h4>{{ comment.author.username }}</h4>
+
+                <small>
+                    {{ comment.created_at|date:"d M Y, h:i A" }}
+                </small>
+
+                <p>{{ comment.content }}</p>
+
+            </div>
+
+        {% empty %}
+
+            <p>No comments yet. Be the first to comment!</p>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- COMMENT FORM -->
+
+    {% if user.is_authenticated %}
+
+        <form method="POST"
+              action="{% url 'add_comment' 'movie' movie.pk %}"
+              class="comment-form">
+
+            {% csrf_token %}
+
+            {{ comment_form.as_p }}
+
+            <button type="submit">Post Comment</button>
+
+        </form>
+
+    {% else %}
+
+        <p>
+
+            <a href="{% url 'accounts:login' %}">Login</a>
+            to write a comment.
+
+        </p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

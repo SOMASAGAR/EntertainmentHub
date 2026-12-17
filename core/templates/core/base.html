@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}EntertainmentHub{% endblock %}</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            ENTERTAINMENT<span>HUB</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'movie_list' %}">Movies</a>
+            <a href="{% url 'genre_list' %}">Genres</a>
+            <a href="{% url 'tag_list' %}">Tags</a>
+            <a href="{% url 'series_list' %}">TV Series</a>
+            <a href="{% url 'reviews:review_list' %}">Reviews</a>
+        </nav>
+
+        <div class="nav-actions">
+
+            <button type="button" class="search-btn" id="openSearch">
+                Search
+            </button>
+
+            {% if user.is_authenticated %}
+
+                <span class="welcome-user">
+                    Hi, {{ user.username }}
+                </span>
+
+                <form method="POST" action="{% url 'accounts:logout' %}" id="logoutForm">
+                    {% csrf_token %}
+                    <button type="button" class="login-btn" id="logoutButton">
+                        Logout
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'accounts:login' %}" class="login-btn">
+                    Login
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </header>
+
+
+    <!-- PAGE CONTENT -->
+    {% block content %}
+    {% endblock %}
+
+
+    <!-- LOGOUT CONFIRMATION POPUP -->
+    <div class="logout-modal" id="logoutModal">
+
+        <div class="logout-modal-content">
+
+            <h2>Logout Confirmation</h2>
+
+            <p>Are you sure you want to logout?</p>
+
+            <div class="logout-modal-actions">
+
+                <button type="button" id="cancelLogout">
+                    Cancel
+                </button>
+
+                <button type="button" id="confirmLogout">
+                    Yes, Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH POPUP -->
+    <div class="search-modal" id="searchModal">
+
+        <div class="search-modal-content">
+
+            <button type="button" class="search-close" id="closeSearch">
+                &times;
+            </button>
+
+            <h2>ENTERTAINMENT<span>HUB</span></h2>
+
+            <form method="GET" action="{% url 'search' %}" class="search-popup-form">
+
+                <input
+                    type="search"
+                    name="q"
+                    placeholder="Search movies, TV series, actors..."
+                    required
+                >
+
+                <button type="submit">Search</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- POPUP JAVASCRIPT -->
+    <script>
+
+        // LOGOUT POPUP
+
+        const logoutButton = document.getElementById('logoutButton');
+        const logoutModal = document.getElementById('logoutModal');
+        const cancelLogout = document.getElementById('cancelLogout');
+        const confirmLogout = document.getElementById('confirmLogout');
+        const logoutForm = document.getElementById('logoutForm');
+
+        if (logoutButton && logoutModal) {
+            logoutButton.addEventListener('click', function () {
+                logoutModal.classList.add('active');
+            });
+        }
+
+        if (cancelLogout && logoutModal) {
+            cancelLogout.addEventListener('click', function () {
+                logoutModal.classList.remove('active');
+            });
+        }
+
+        if (confirmLogout && logoutForm) {
+            confirmLogout.addEventListener('click', function () {
+                logoutForm.submit();
+            });
+        }
+
+        if (logoutModal) {
+            logoutModal.addEventListener('click', function (event) {
+                if (event.target === logoutModal) {
+                    logoutModal.classList.remove('active');
+                }
+            });
+        }
+
+
+        // SEARCH POPUP
+
+        const openSearch = document.getElementById('openSearch');
+        const searchModal = document.getElementById('searchModal');
+        const closeSearch = document.getElementById('closeSearch');
+
+        if (openSearch && searchModal) {
+            openSearch.addEventListener('click', function () {
+                searchModal.classList.add('active');
+
+                const searchInput = searchModal.querySelector('input[name="q"]');
+
+                if (searchInput) {
+                    searchInput.focus();
+                }
+            });
+        }
+
+        if (closeSearch && searchModal) {
+            closeSearch.addEventListener('click', function () {
+                searchModal.classList.remove('active');
+            });
+        }
+
+        if (searchModal) {
+            searchModal.addEventListener('click', function (event) {
+                if (event.target === searchModal) {
+                    searchModal.classList.remove('active');
+                }
+            });
+        }
+
+
+        // ESCAPE KEY
+
+        document.addEventListener('keydown', function (event) {
+
+            if (event.key === 'Escape') {
+
+                if (searchModal) {
+                    searchModal.classList.remove('active');
+                }
+
+                if (logoutModal) {
+                    logoutModal.classList.remove('active');
+                }
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
