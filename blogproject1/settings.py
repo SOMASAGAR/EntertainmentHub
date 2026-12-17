@@ -7,6 +7,7 @@ Development and deployment configuration.
 from pathlib import Path
 import os
 from dotenv import load_dotenv
+import dj_database_url
 
 
 # =========================================================
@@ -26,7 +27,7 @@ SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
 
 if not SECRET_KEY:
     raise ValueError(
-        "DJANGO_SECRET_KEY is missing. Configure it in your .env file."
+        "DJANGO_SECRET_KEY is missing. Configure it in your environment."
     )
 
 DEBUG = os.getenv('DJANGO_DEBUG', 'False').lower() == 'true'
@@ -46,8 +47,6 @@ ALLOWED_HOSTS = [
 # =========================================================
 
 INSTALLED_APPS = [
-
-    # Django Applications
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -55,7 +54,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
-    # Custom Applications
     'accounts',
     'catalog',
     'reviews',
@@ -71,6 +69,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -118,12 +117,23 @@ WSGI_APPLICATION = 'blogproject1.wsgi.application'
 # DATABASE
 # =========================================================
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+DATABASE_URL = os.getenv('DATABASE_URL')
+
+if DATABASE_URL:
+    DATABASES = {
+        'default': dj_database_url.config(
+            default=DATABASE_URL,
+            conn_max_age=600,
+            ssl_require=True,
+        )
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 
 # =========================================================
@@ -166,6 +176,15 @@ USE_TZ = True
 STATIC_URL = '/static/'
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    },
+}
 
 
 # =========================================================
