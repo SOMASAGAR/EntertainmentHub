@@ -44,7 +44,7 @@ All screenshots below are stored in this directory.
 
 ### 8. Top 10 Lists
 
-Screenshot pending.
+![Top 10 Lists](top-10-lists.png)
 
 ### 9. Reviews
 
@@ -58,11 +58,15 @@ Screenshot pending.
 
 ### 11. Personal Ratings
 
-Screenshot pending.
+![Personal Ratings](personal-ratings.png)
 
 ### 12. Genres and Tags
 
+**Genres**
+
 ![Genres](genres.png)
+
+**Tags**
 
 ![Tags](tags.png)
 
