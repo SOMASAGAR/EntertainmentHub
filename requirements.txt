@@ -8,3 +8,4 @@ gunicorn
 dj-database-url
 psycopg[binary]
 whitenoise
+cloudinary==1.48.0

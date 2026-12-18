@@ -6,9 +6,9 @@ Development and deployment configuration.
 
 from pathlib import Path
 import os
+import cloudinary
 from dotenv import load_dotenv
 import dj_database_url
-
 
 # =========================================================
 # BASE DIRECTORY
@@ -18,6 +18,16 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(BASE_DIR / '.env')
 
+# =========================================================
+# CLOUDINARY CONFIGURATION
+# =========================================================
+
+cloudinary.config(
+    cloud_name=os.getenv('CLOUDINARY_CLOUD_NAME'),
+    api_key=os.getenv('CLOUDINARY_API_KEY'),
+    api_secret=os.getenv('CLOUDINARY_API_SECRET'),
+    secure=True,
+)
 
 # =========================================================
 # SECURITY SETTINGS
@@ -41,6 +51,15 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        'DJANGO_CSRF_TRUSTED_ORIGINS',
+        ''
+    ).split(',')
+    if origin.strip()
+]
+
 
 # =========================================================
 # APPLICATION DEFINITION
@@ -53,6 +72,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
 
     'accounts',
     'catalog',
@@ -121,12 +141,17 @@ DATABASE_URL = os.getenv('DATABASE_URL')
 
 if DATABASE_URL:
     DATABASES = {
-        'default': dj_database_url.config(
-            default=DATABASE_URL,
-            conn_max_age=600,
+        'default': dj_database_url.parse(
+            DATABASE_URL,
+            conn_max_age=0,
             ssl_require=True,
         )
     }
+
+    if DATABASES['default']['ENGINE'] == 'django.db.backends.postgresql':
+        DATABASES['default'].setdefault('OPTIONS', {})
+        DATABASES['default']['OPTIONS']['connect_timeout'] = 30
+
 else:
     DATABASES = {
         'default': {
@@ -134,7 +159,6 @@ else:
             'NAME': BASE_DIR / 'db.sqlite3',
         }
     }
-
 
 # =========================================================
 # PASSWORD VALIDATION
@@ -177,15 +201,18 @@ STATIC_URL = '/static/'
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
+STATICFILES_DIRS = [
+    BASE_DIR / 'media',
+]
+
 STORAGES = {
     'default': {
-        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+        'BACKEND': 'blogproject1.storage.cloudinary_storage.CloudinaryMediaStorage',
     },
     'staticfiles': {
         'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
     },
 }
-
 
 # =========================================================
 # MEDIA FILES
