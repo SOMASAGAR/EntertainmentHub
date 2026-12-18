@@ -16,7 +16,7 @@
 
 Explore the EntertainmentHub application through its interface and features.
 
-> Screenshots below are stored in `docs/screenshots/`.
+All screenshots are stored in `docs/screenshots/`.
 
 ### 1. Homepage
 
@@ -29,6 +29,12 @@ Explore the EntertainmentHub application through its interface and features.
 ### 3. Movie Catalogue
 
 ![Movie Catalogue](docs/screenshots/movie-catalogue.png)
+
+![Movie Catalogue — View 2](docs/screenshots/movie-catalogue-1.png)
+
+![Movie Catalogue — View 3](docs/screenshots/movie-catalogue-2.png)
+
+![Movie Catalogue — View 4](docs/screenshots/movie-catalogue-3.png)
 
 ### 4. Movie Details
 
@@ -44,7 +50,7 @@ Explore the EntertainmentHub application through its interface and features.
 
 ### 7. Collections
 
-![EntertainmentHub Collections](docs/screenshots/collections.png)
+![EntertainmentHub Collections](docs/screenshots/collection.png)
 
 ### 8. Top 10 Lists
 
@@ -58,20 +64,41 @@ Explore the EntertainmentHub application through its interface and features.
 
 ![EntertainmentHub Comments](docs/screenshots/comments.png)
 
+![Posting Comments](docs/screenshots/posting-comments.png)
+
 ### 11. Personal Ratings
 
 ![Personal Ratings](docs/screenshots/personal-ratings.png)
 
 ### 12. Genres and Tags
 
-![Genres and Tags](docs/screenshots/genres-and-tags.png)
+**Genres**
+
+![Genres](docs/screenshots/genres.png)
+
+**Tags**
+
+![Tags](docs/screenshots/tags.png)
+
+### 13. Search
+
+![Search](docs/screenshots/search.png)
+
+### 14. User Authentication
+
+**Login**
+
+![Login](docs/screenshots/login.png)
+
+**Logout**
+
+![Logout](docs/screenshots/logout.png)
 
 ---
 
 # ✨ Features
 
 ## 🎥 1. Movie Discovery
-
 - Browse movie listings and detailed information.
 - Explore movies across multiple genres.
 - Filter movies using genres and tags.
@@ -81,7 +108,6 @@ Explore the EntertainmentHub application through its interface and features.
 - View personal movie ratings.
 
 ## 📺 2. TV Series Discovery
-
 - Browse TV series and their details.
 - Explore series across different genres.
 - Filter TV series using genres and tags.
@@ -90,33 +116,28 @@ Explore the EntertainmentHub application through its interface and features.
 - Read comments and reviews on TV series pages.
 
 ## ⭐ 3. Personal Ratings
-
 - Rate movies on a scale of 1–10.
 - Submit personal ratings.
 - Update previously submitted ratings.
 - View saved personal ratings.
 
 ## 💬 4. Comments
-
 - Authenticated users can submit comments.
 - View comments on movie and TV series pages.
 - Comments are stored in the database.
 
 ## 📝 5. Reviews
-
 - Dedicated reviews section.
 - Browse movie and TV series reviews.
 - Manage review entries through Django Admin.
 
 ## 🏷️ 6. Genres and Tags
-
 - Browse entertainment content by genre.
 - Explore movies and TV series using tags.
 - Filter content based on categories.
 - Manage genres and tags through Django Admin.
 
 ## 📚 7. Curated Collections
-
 - 10 curated movie collections.
 - 10 movies per collection.
 - Ranked collection entries.
@@ -124,7 +145,6 @@ Explore the EntertainmentHub application through its interface and features.
 - Explore specially organized movie lists.
 
 ## 🔐 8. User Authentication
-
 - User registration.
 - User login and logout.
 - Django authentication system.
@@ -147,7 +167,7 @@ Manage application content through Django Admin:
 | Technology | Purpose |
 |---|---|
 | Python | Backend programming |
-| Django | Backend web framework |
+| Django | Web framework |
 | HTML5 | Page structure |
 | CSS3 | Styling and responsive design |
 | JavaScript | Interactive functionality |
@@ -170,29 +190,29 @@ EntertainmentHub uses Django for backend processing, Django ORM for database ope
 ## Production Architecture
 
 ```text
-                     USERS
-                       |
-                       v
-                  HTTPS REQUEST
-                       |
-                       v
-                RENDER HOSTING
-                       |
-                       v
-                DJANGO APPLICATION
-                       |
-             +---------+---------+
-             |                   |
-             v                   v
-       DJANGO ORM           CLOUDINARY
-             |              MEDIA STORAGE
-             v
-       NEON POSTGRESQL
+                  USERS
+                    |
+                    v
+              HTTPS REQUEST
+                    |
+                    v
+               RENDER HOSTING
+                    |
+                    v
+             DJANGO APPLICATION
+                    |
+          +---------+---------+
+          |                   |
+          v                   v
+      DJANGO ORM          CLOUDINARY
+          |               MEDIA STORAGE
+          v
+     NEON POSTGRESQL
 
        STATIC FILES
-             |
-             v
-          WHITENOISE
+            |
+            v
+         WHITENOISE
 ```
 
 ## Database Configuration
@@ -268,7 +288,7 @@ EntertainmentHub/
 └── README.md
 ```
 
-*Note: This is a simplified overview of the repository structure.*
+*Note: This is a simplified overview of the project structure.*
 
 ---
 
@@ -298,7 +318,7 @@ python -m venv venv
 
 **Windows CMD:**
 
-```bat
+```bash
 venv\Scripts\activate
 ```
 
@@ -311,7 +331,6 @@ venv\Scripts\activate
 ## 4. Install dependencies
 
 ```bash
-python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
