@@ -2,95 +2,211 @@
 
 ### Discover. Watch. Review.
 
-EntertainmentHub is a Django-based entertainment discovery and review platform for exploring movies and TV series, browsing genres and tags, discovering curated collections, sharing comments, and managing personal movie ratings.
+**EntertainmentHub** is a Django-based entertainment discovery and review platform for exploring movies and TV series, browsing genres and tags, discovering curated collections, sharing reviews and comments, and managing personal movie ratings.
+
+🌐 **Live Application:** https://entertainmenthub-5asn.onrender.com
+
+💻 **GitHub Repository:** https://github.com/SOMASAGAR/EntertainmentHub
+
+---
 
 ## ✨ Features
 
-### 🎥 Movie Discovery
-- Browse movie listings and details.
+### 🎥 1. Movie Discovery
+- Browse movie listings and detailed information.
+- Explore movies across different genres.
 - Filter movies by genres and tags.
 - Search for movies.
-- View posters, release years, languages, directors, cast, and storylines.
+- View movie posters and release information.
+- Explore languages, directors, cast members and storylines.
+- View personal movie ratings.
 
-### 📺 TV Series Discovery
+### 📺 2. TV Series Discovery
 - Browse TV series and their details.
-- Filter series by genres and tags.
+- Explore series across different genres.
+- Filter TV series using genres and tags.
 - Search for TV series.
-- Explore series information, languages, and cast.
+- View posters, languages, cast members and storylines.
+- Read comments and reviews on TV series pages.
 
-### ⭐ Personal Ratings
-- Rate movies from 1 to 10.
+### ⭐ 3. Personal Ratings
+- Rate movies on a scale of 1–10.
+- Submit personal ratings.
 - Update previously submitted ratings.
 - View saved personal ratings.
 
-### 💬 Comments
+### 💬 4. Comments
 - Authenticated users can submit comments.
 - View comments on movie and TV series pages.
-- Comments are saved in the database.
+- Comments are stored in the database.
 
-### 📝 Reviews
+### 📝 5. Reviews
 - Dedicated reviews section.
-- Display movie and TV series reviews.
+- Browse movie and TV series reviews.
 - Manage review entries through Django Admin.
 
-### 📚 Collections
+### 🏷️ 6. Genres and Tags
+- Browse entertainment content by genre.
+- Explore movies and TV series using tags.
+- Filter content based on categories.
+- Manage genres and tags through Django Admin.
+
+### 📚 7. Curated Collections
 - 10 curated movie collections.
 - 10 movies per collection.
 - Ranked collection entries.
 - Dedicated collection detail pages.
+- Explore specially organized movie lists.
 
-### 🔐 Authentication
+### 🔐 8. Authentication
 - User registration.
-- Login and logout.
+- User login and logout.
 - Django authentication system.
 - Protected user interactions.
 
-### 🛠 Django Administration
-- Manage movies and TV series.
-- Manage genres and tags.
-- Manage collections.
-- Manage reviews and application data.
+### ⚙️ 9. Django Administration
+Manage application content through the Django Admin panel:
 
-## 🧰 Technology Stack
+- Movies and TV series.
+- Genres and tags.
+- Collections and collection items.
+- Reviews and comments.
+- User accounts and application data.
+
+---
+
+## 🛠️ Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | Python | Backend programming |
 | Django | Web framework |
-| SQLite | Database |
 | HTML5 | Page structure |
 | CSS3 | Styling and responsive design |
 | JavaScript | Interactive functionality |
-| Pillow | Image handling |
-| python-dotenv | Environment configuration |
+| SQLite | Local development database |
+| PostgreSQL | Production database |
+| Neon | Managed PostgreSQL hosting |
+| Cloudinary | Image and media storage |
+| WhiteNoise | Static file serving |
+| Gunicorn | WSGI application server |
+| Render | Application hosting |
+| Git | Version control |
+| GitHub | Source code management |
+
+---
+
+## 🏗️ Application Architecture
+
+EntertainmentHub uses Django for backend processing, Django ORM for database operations, Cloudinary for media storage and Render for production hosting.
+
+### Production Architecture
+
+```text
+                  USERS
+                    |
+                    v
+             RENDER HOSTING
+                    |
+                    v
+             DJANGO APPLICATION
+                    |
+          +---------+---------+
+          |                   |
+          v                   v
+    NEON POSTGRESQL       CLOUDINARY
+     DATABASE             MEDIA STORAGE
+          |
+          v
+    APPLICATION DATA
+
+    STATIC FILES
+          |
+          v
+       WHITENOISE
+```
+
+### Database Configuration
+
+- SQLite is used for local development.
+- Neon PostgreSQL is used for production.
+- Django ORM handles database operations.
+- Environment variables manage database configuration.
+
+### Media Configuration
+
+- Cloudinary stores movie and TV series posters.
+- Django integrates with Cloudinary through a custom storage backend.
+- Local media files are retained as development backups.
+
+---
 
 ## 📁 Project Structure
 
 ```text
 EntertainmentHub/
+│
 ├── accounts/
+│   ├── migrations/
+│   ├── templates/
+│   └── ...
+│
 ├── blogproject1/
+│   ├── settings.py
+│   ├── urls.py
+│   ├── wsgi.py
+│   ├── asgi.py
+│   └── storage/
+│       └── cloudinary_storage.py
+│
 ├── catalog/
+│   ├── migrations/
+│   ├── templates/
+│   └── ...
+│
 ├── comments/
+│   ├── migrations/
+│   └── ...
+│
 ├── core/
 │   ├── static/
-│   └── templates/
+│   ├── templates/
+│   └── ...
+│
 ├── media/
 │   └── posters/
+│
 ├── recommendations/
+│   ├── migrations/
+│   └── ...
+│
 ├── reviews/
+│   ├── migrations/
+│   └── ...
+│
 ├── .gitignore
 ├── manage.py
 ├── requirements.txt
 └── README.md
 ```
 
-## ⚙️ Installation and Setup
+*Note: This is a simplified overview of the project structure.*
+
+---
+
+## 🚀 Installation and Setup
+
+Follow these steps to run EntertainmentHub locally.
 
 ### 1. Clone the repository
 
 ```bash
 git clone https://github.com/SOMASAGAR/EntertainmentHub.git
+```
+
+Navigate into the project directory:
+
+```bash
 cd EntertainmentHub
 ```
 
@@ -100,15 +216,15 @@ cd EntertainmentHub
 python -m venv venv
 ```
 
-### 3. Activate the environment
+### 3. Activate the virtual environment
 
-Windows CMD:
+**Windows CMD:**
 
-```cmd
+```bash
 venv\Scripts\activate
 ```
 
-Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
 .\venv\Scripts\Activate.ps1
@@ -124,7 +240,7 @@ python -m pip install -r requirements.txt
 
 Create a `.env` file in the same directory as `manage.py`.
 
-Add:
+Configure the following variables:
 
 ```env
 DJANGO_SECRET_KEY=your-secret-key
@@ -132,13 +248,15 @@ DJANGO_DEBUG=True
 DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
 ```
 
-Generate a new secret key using:
+For Cloudinary integration, configure:
 
-```bash
-python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```env
+CLOUDINARY_CLOUD_NAME=your-cloud-name
+CLOUDINARY_API_KEY=your-api-key
+CLOUDINARY_API_SECRET=your-api-secret
 ```
 
-Never publish your actual secret key.
+**Security:** Never publish actual secret keys, database credentials or API secrets.
 
 ### 6. Apply database migrations
 
@@ -160,51 +278,125 @@ python manage.py runserver
 
 Open the application:
 
-`http://127.0.0.1:8000/`
+http://127.0.0.1:8000/
 
 Django Admin:
 
-`http://127.0.0.1:8000/admin/`
+http://127.0.0.1:8000/admin/
 
-**Database note:** The SQLite database is excluded from this repository. Running migrations creates the database schema, but does not automatically restore the original movie, TV series, collection, or user records.
+**Database note:** The repository does not include the production database or its records. Running migrations creates the database schema but does not automatically restore the original movie, TV series, collection or user records.
 
-## 🗄 Database
-
-SQLite is used for local development.
-
-Django ORM manages:
-- Movies
-- TV series
-- Genres
-- Tags
-- Collections
-- Comments
-- Reviews
-- Personal ratings
+---
 
 ## 🔒 Security
 
+The application uses several security practices:
+
 - Environment-based Django secret key.
 - `.env` excluded from Git.
-- Database excluded from Git.
+- Database credentials excluded from Git.
 - Password validation.
-- Django authentication and CSRF protection.
+- Django authentication.
+- CSRF protection.
 - Separate development and production configuration.
+- Production environment variables managed through Render.
 
-## 🚀 Project Status
+---
 
-**Version 1.0 — Development completed; deployment preparation in progress.**
+## ☁️ Production Deployment
 
-## 🔮 Future Improvements
+EntertainmentHub V1 is deployed using the following services:
 
-- Improved personal rating experience.
+| Service | Responsibility |
+|---|---|
+| Render | Django application hosting |
+| Neon | PostgreSQL database hosting |
+| Cloudinary | Movie and TV series poster storage |
+| GitHub | Source code repository |
+
+### Deployment Configuration
+
+**Build command:**
+
+```bash
+pip install -r requirements.txt
+```
+
+**Start command:**
+
+```bash
+gunicorn blogproject1.wsgi:application
+```
+
+Production credentials and configuration are managed through environment variables.
+
+### Live Application
+
+https://entertainmenthub-5asn.onrender.com
+
+*Note: The free Render instance may take additional time to respond after a period of inactivity.*
+
+---
+
+## 📌 Project Status
+
+### EntertainmentHub — Version 1.0
+
+**Status: Development completed | Production deployment completed.**
+
+V1 includes:
+
+- Movie discovery.
+- TV series discovery.
+- Genres and tags.
+- Search and filtering.
+- Personal movie ratings.
+- User authentication.
+- Comments and reviews.
+- Curated collections.
+- Django administration.
+- Neon PostgreSQL integration.
+- Cloudinary media storage.
+- Production deployment on Render.
+
+---
+
+## 🔮 Future Improvements — V2
+
+Potential improvements planned for future versions:
+
+- Enhanced personal rating experience.
 - Expanded user review functionality.
-- Advanced recommendation features.
-- Additional collection management.
-- Production deployment and performance improvements.
+- Advanced recommendation system.
+- Additional collection management features.
+- Improved search and filtering.
+- User profiles and activity.
+- Performance and interface improvements.
+- Additional entertainment discovery features.
+
+---
 
 ## 👨‍💻 Developer
 
-Developed as a Python and Django full-stack portfolio project.
+**Developed by: Sagar**
 
-**EntertainmentHub — Discover. Watch. Review.**
+EntertainmentHub was developed as a Python and Django full-stack portfolio project.
+
+### Project Information
+
+| Detail | Information |
+|---|---|
+| Project | EntertainmentHub |
+| Version | 1.0 |
+| Category | Entertainment Discovery & Review Platform |
+| Backend | Python and Django |
+| Database | SQLite and PostgreSQL |
+| Hosting | Render |
+| Media Storage | Cloudinary |
+| Repository | GitHub |
+
+---
+
+### 🎬 EntertainmentHub
+
+**Discover. Watch. Review.**
